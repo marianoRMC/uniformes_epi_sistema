@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Cadastrar Uniforme ou EPI{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Cadastrar Novo Item</h2>
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="tipo" class="form-label">Tipo</label>
+        <input type="text" name="tipo" class="form-control" required placeholder="Ex: Calça, Camisa, Bota">
+    </div>
+
+    <div class="mb-3">
+        <label for="modelo" class="form-label">Modelo</label>
+        <input type="text" name="modelo" class="form-control" placeholder="Ex: Skin, Multimarcas, DR">
+    </div>
+
+    <div class="mb-3">
+        <label for="tamanho" class="form-label">Tamanho</label>
+        <input type="text" name="tamanho" class="form-control" placeholder="Ex: M, G, 39">
+    </div>
+
+    <div class="mb-3">
+        <label for="genero" class="form-label">Gênero</label>
+        <select name="genero" class="form-select">
+            <option value="">Unissex</option>
+            <option value="masculino">Masculino</option>
+            <option value="feminino">Feminino</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="categoria" class="form-label">Categoria</label>
+        <select name="categoria" class="form-select" required>
+            <option value="">Selecione...</option>
+            <option value="uniforme">Uniforme</option>
+            <option value="epi">EPI</option>
+            <option value="acessorio">Acessório</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a href="{{ url_for('main.listar_pecas') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

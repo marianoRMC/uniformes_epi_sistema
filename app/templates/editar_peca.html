@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Peça{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Editar Peça</h2>
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="tipo" class="form-label">Tipo</label>
+        <input type="text" name="tipo" class="form-control" value="{{ peca.tipo }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="modelo" class="form-label">Modelo</label>
+        <input type="text" name="modelo" class="form-control" value="{{ peca.modelo }}">
+    </div>
+
+    <div class="mb-3">
+        <label for="tamanho" class="form-label">Tamanho</label>
+        <input type="text" name="tamanho" class="form-control" value="{{ peca.tamanho }}">
+    </div>
+
+    <div class="mb-3">
+        <label for="genero" class="form-label">Gênero</label>
+        <select name="genero" class="form-select">
+            <option value="">Unissex</option>
+            <option value="masculino" {% if peca.genero == "masculino" %}selected{% endif %}>Masculino</option>
+            <option value="feminino" {% if peca.genero == "feminino" %}selected{% endif %}>Feminino</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="categoria" class="form-label">Categoria</label>
+        <select name="categoria" class="form-select" required>
+            <option value="uniforme" {% if peca.categoria == "uniforme" %}selected{% endif %}>Uniforme</option>
+            <option value="epi" {% if peca.categoria == "epi" %}selected{% endif %}>EPI</option>
+            <option value="acessorio" {% if peca.categoria == "acessorio" %}selected{% endif %}>Acessório</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Salvar Alterações</button>
+    <a href="{{ url_for('main.listar_pecas') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

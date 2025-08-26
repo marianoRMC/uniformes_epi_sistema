@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Estoque Atual{% endblock %}
+
+{% block content %}
+<h1>Estoque de Peças</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nome da Peça</th>
+            <th>Quantidade em Estoque</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for peca in pecas %}
+        <tr>
+            <td>{{ peca.nome }}</td>
+            <td>{{ peca.quantidade_estoque }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

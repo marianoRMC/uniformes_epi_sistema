@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Usuários</h2>
+  <a href="{{ url_for('admin.criar_usuario') }}" class="btn btn-primary">+ Novo Usuário</a>
+  {% if usuarios %}
+    <table class="table">
+      <thead><tr><th>Nome</th><th>E-mail</th><th>Admin</th></tr></thead>
+      <tbody>
+      {% for u in usuarios %}
+        <tr>
+          <td>{{ u.nome }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ 'Sim' if u.is_admin else 'Não' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Nenhum usuário cadastrado.</p>
+  {% endif %}
+{% endblock %}

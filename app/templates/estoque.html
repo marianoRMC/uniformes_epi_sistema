@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Controle de Estoque Atual</h2>
+<form method="get" class="row g-2 mb-3">
+  <div class="col">
+    <input type="text" name="nome" class="form-control" placeholder="Nome da peça" value="{{ nome or '' }}">
+  </div>
+  <div class="col">
+    <input type="text" name="tipo" class="form-control" placeholder="Tipo" value="{{ tipo or '' }}">
+  </div>
+  <div class="col">
+    <input type="text" name="tamanho" class="form-control" placeholder="Tamanho" value="{{ tamanho or '' }}">
+  </div>
+  <div class="col-auto">
+    <button type="submit" class="btn btn-primary">Filtrar</button>
+  </div>
+  <div class="col-auto">
+    <a href="{{ url_for('main.exportar_estoque', tipo=tipo, nome=nome, tamanho=tamanho) }}" class="btn btn-success">Exportar Excel</a>
+
+      Exportar Excel
+    </a>
+  </div>
+</form>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Tipo</th>
+      <th>Modelo</th>
+      <th>Tamanho</th>
+      <th>Recebido</th>
+      <th>Entregue</th>
+      <th>Devolvido</th>
+      <th>Estoque Atual</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in estoque %}
+    <tr>
+      <td>{{ item.nome_peca }}</td>
+      <td>{{ item.tipo }}</td>
+      <td>{{ item.modelo }}</td>
+      <td>{{ item.tamanho }}</td>
+      <td>{{ item.quantidade_recebida }}</td>
+      <td>{{ item.quantidade_entregue }}</td>
+      <td>{{ item.quantidade_devolvida }}</td>
+      <td>{{ item.quantidade_recebida - item.quantidade_entregue + item.quantidade_devolvida }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

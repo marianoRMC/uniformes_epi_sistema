@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Consultar Estoque{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Consulta de Estoque</h2>
+
+<form method="GET" class="row g-3 mb-4">
+    <div class="col-md-3">
+        <input type="text" name="tipo" class="form-control" placeholder="Tipo" value="{{ request.args.get('tipo', '') }}">
+    </div>
+    <div class="col-md-3">
+        <input type="text" name="tamanho" class="form-control" placeholder="Tamanho" value="{{ request.args.get('tamanho', '') }}">
+    </div>
+    <div class="col-md-3">
+        <select name="genero" class="form-select">
+            <option value="">Todos os Gêneros</option>
+            <option value="masculino" {% if request.args.get('genero') == 'masculino' %}selected{% endif %}>Masculino</option>
+            <option value="feminino" {% if request.args.get('genero') == 'feminino' %}selected{% endif %}>Feminino</option>
+            <option value="unissex" {% if request.args.get('genero') == 'unissex' %}selected{% endif %}>Unissex</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="categoria" class="form-select">
+            <option value="">Todas Categorias</option>
+            <option value="uniforme" {% if request.args.get('categoria') == 'uniforme' %}selected{% endif %}>Uniforme</option>
+            <option value="epi" {% if request.args.get('categoria') == 'epi' %}selected{% endif %}>EPI</option>
+            <option value="acessorio" {% if request.args.get('categoria') == 'acessorio' %}selected{% endif %}>Acessório</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+    </div>
+</form>
+
+{% if pecas %}
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Tipo</th>
+            <th>Modelo</th>
+            <th>Tamanho</th>
+            <th>Gênero</th>
+            <th>Categoria</th>
+            <th>Quantidade</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for peca in pecas %}
+        <tr>
+            <td>{{ peca.tipo }}</td>
+            <td>{{ peca.modelo }}</td>
+            <td>{{ peca.tamanho }}</td>
+            <td>{{ peca.genero or 'Unissex' }}</td>
+            <td>{{ peca.categoria }}</td>
+            <td>{{ peca.quantidade }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Nenhuma peça encontrada com os filtros aplicados.</p>
+{% endif %}
+
+<a href="{{ url_for('main.home') }}" class="btn btn-secondary mt-3">Voltar</a>
+
+ class="btn btn-secondary mt-3">Voltar</a>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Dashboard</h1>
+
+<!-- Gráfico 1: Saldo por peça -->
+<canvas id="saldoChart" height="120"></canvas>
+
+<!-- Gráfico 2: Movimentações por mês -->
+<canvas id="movChart"  height="120" class="mt-5"></canvas>
+
+<!-- Chart.js via CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Script com Jinja2: mude o tipo -->
+<script type="text/template">
+  // ========== Estoque atual ==========
+  const estoqueData = {
+    labels: {{ estoque_labels|tojson }},
+    datasets: [{
+      label: 'Saldo',
+      data: {{ estoque_values|tojson }},
+      tension: 0.3,
+      borderWidth: 2,
+      fill: false
+    }]
+  };
+
+  new Chart(
+    document.getElementById('saldoChart'),
+    { type: 'bar', data: estoqueData }
+  );
+
+  // ========== Movimentações por mês ==========
+  const movData = {
+    labels: {{ meses_labels|tojson }},
+    datasets: [{
+      label: 'Total movimentado',
+      data: {{ meses_values|tojson }},
+      tension: 0.3,
+      borderWidth: 2,
+      fill: false
+    }]
+  };
+
+  new Chart(
+    document.getElementById('movChart'),
+    { type: 'line', data: movData }
+  );
+</script>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h1>Bem-vindo à Gestão de Uniformes e EPIs</h1>
+    <p>Funcionários cadastrados: {{ funcionarios | length }}</p>
+    <button onclick="alternarTema()">🌗 Alternar Tema</button>
+    
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo da Empresa">
+</div>
+{% endblock %}

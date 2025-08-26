@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Importar Funcionários (Excel .xlsx)</h2>
+  <form method="post" enctype="multipart/form-data" action="{{ url_for('funcionarios.importar_funcionarios') }}">
+    <input type="file" name="arquivo" accept=".xlsx" /><br><br>
+    <button class="btn btn-primary" type="submit">Enviar</button>
+  </form>
+{% endblock %}

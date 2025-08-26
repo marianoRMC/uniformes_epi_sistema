@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Histórico de Movimentações{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Histórico de Movimentações</h1>
+
+    <form method="post" class="border p-3 rounded bg-light mb-4">
+        {{ form.hidden_tag() }}
+
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label for="funcionario_id">Funcionário:</label>
+                {{ form.funcionario_id(class="form-select") }}
+            </div>
+            <div class="col-md-3">
+                <label for="tipo">Tipo:</label>
+                {{ form.tipo(class="form-select") }}
+            </div>
+            <div class="col-md-3">
+                <label for="data_inicial">Data inicial:</label>
+                {{ form.data_inicial(class="form-control") }}
+            </div>
+            <div class="col-md-3">
+                <label for="data_final">Data final:</label>
+                {{ form.data_final(class="form-control") }}
+            </div>
+        </div>
+
+        <div class="botoes">
+            {{ form.filtrar(class="btn btn-primary") }}
+            {{ form.exportar(class="btn btn-secondary") }}
+        </div>
+    </form>
+
+    {% if movimentacoes %}
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Funcionário</th>
+                <th>Peça</th>
+                <th>Tipo</th>
+                <th>Quantidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in movimentacoes %}
+            <tr>
+                <td>{{ m.data.strftime('%d/%m/%Y') }}</td>
+                <td>{{ m.funcionario.nome }}</td>
+                <td>{{ m.peca.nome }}</td>
+                <td>{{ m.tipo }}</td>
+                <td>{{ m.quantidade }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>Nenhuma movimentação encontrada.</p>
+    {% endif %}
+</div>
+{% endblock %}

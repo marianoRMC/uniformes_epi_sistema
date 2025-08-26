@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Listar Movimentação{% endblock %}
+
+{% block content %}
+
+<h2>Movimentações</h2>
+
+<form method="get" class="mb-3">
+    <label>Filtrar por devolução:</label>
+    <select name="devolvido">
+        <option value="">Todas</option>
+        <option value="nao" {% if request.args.get('devolvido') == 'nao' %}selected{% endif %}>Não devolvidos</option>
+        <option value="sim" {% if request.args.get('devolvido') == 'sim' %}selected{% endif %}>Devolvidos</option>
+    </select>
+    <button type="submit">Filtrar</button>
+</form>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>ID</th>
+        <th>Funcionário</th>
+        <th>Peça</th>
+        <th>Quantidade</th>
+        <th>Tipo</th>
+        <th>Data</th>
+        <th>Devolvido</th>
+        <th>Ações</th>
+    </tr>
+    {% for mov in movimentacoes %}
+    <tr>
+        <td>{{ mov.id }}</td>
+        <td>{{ mov.funcionario.nome }}</td>
+        <td>{{ mov.peca.nome }}</td>
+        <td>{{ mov.quantidade }}</td>
+        <td>{{ mov.tipo }}</td>
+        <td>{{ mov.data.strftime("%d/%m/%Y %H:%M") }}</td>
+        <td>{{ "Sim" if mov.devolvido else "Não" }}</td>
+        <td><a href="{{ url_for('main.excluir_movimentacao', id=mov.id) }}">Excluir</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Adicionar Funcionário</h2>
+  <form method="post" action="{{ url_for('funcionarios.adicionar_funcionario') }}">
+    <label>Nome</label><br><input name="nome" /><br>
+    <label>Cargo</label><br><input name="cargo" /><br>
+    <label>Matrícula</label><br><input name="matricula" /><br><br>
+    <button class="btn btn-primary" type="submit">Salvar</button>
+  </form>
+{% endblock %}
