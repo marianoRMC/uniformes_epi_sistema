@@ -1,0 +1,51 @@
+{# templates/historico/historico.html #}
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>📜 Histórico de Movimentações</h2>
+
+    <!-- Formulário de filtros -->
+    <form method="get" action="{{ url_for('historico.historico') }}" style="margin-bottom: 20px;">
+        <label for="funcionario">Funcionário:</label>
+        <input type="text" name="funcionario" id="funcionario" value="{{ request.args.get('funcionario', '') }}">
+
+        <label for="data_inicio">Data Início:</label>
+        <input type="date" name="data_inicio" id="data_inicio" value="{{ request.args.get('data_inicio', '') }}">
+
+        <label for="data_fim">Data Fim:</label>
+        <input type="date" name="data_fim" id="data_fim" value="{{ request.args.get('data_fim', '') }}">
+
+        <button type="submit">Filtrar</button>
+        <a href="{{ url_for('historico.historico') }}">Limpar</a>
+    </form>
+
+    <!-- Tabela de movimentações -->
+    <table border="1" cellpadding="5" cellspacing="0" style="width:100%; border-collapse:collapse;">
+        <thead style="background:#34495e; color:#fff;">
+            <tr>
+                <th>ID</th>
+                <th>Funcionário</th>
+                <th>Uniforme</th>
+                <th>Ação</th>
+                <th>Data</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if movimentacoes %}
+                {% for m in movimentacoes %}
+                <tr>
+                    <td>{{ m.id }}</td>
+                    <td>{{ m.funcionario.nome }}</td>
+                    <td>{{ m.uniforme.modelo }}</td>
+                    <td>{{ m.acao }}</td>
+                    <td>{{ m.data_movimentacao.strftime('%d/%m/%Y %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5">Nenhuma movimentação encontrada.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -34,4 +34,5 @@ def historico():
             pass
 
     movimentacoes = query.order_by(Movimentacao.data.desc()).all()
-    return render_template("historico.html", movimentacoes=movimentacoes)
+    return render_template("historico/historico.html", movimentacoes=movimentacoes)
+

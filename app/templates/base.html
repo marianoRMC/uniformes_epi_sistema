@@ -30,7 +30,7 @@
     <a href="{{ url_for('funcionarios.listar_funcionarios') }}">👷 Funcionários</a>
     <a href="{{ url_for('pecas.listar_pecas') }}">👕 Peças</a>
     <a href="{{ url_for('movimentacoes.listar_movimentacoes') }}">🔄 Movimentações</a>
-    <a href="{{ url_for('historico.listar_historico') }}">📜 Histórico</a>
+    <a href="{{ url_for('historico.historico') }}">📜 Histórico</a>
     <a href="{{ url_for('admin.listar_usuarios') }}">⚙ Administração</a>
     {% if current_user.is_authenticated %}
         <a href="{{ url_for('auth.logout') }}">🚪 Sair</a>

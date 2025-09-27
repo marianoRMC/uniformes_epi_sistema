@@ -47,4 +47,4 @@ def create_app():
             'versao_app': '1.0.0'
         }
 
-    return app
+    return app     

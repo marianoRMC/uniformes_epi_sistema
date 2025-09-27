@@ -38,7 +38,7 @@ def adicionar_funcionario():
             flash("Preencha todos os campos.", "danger")
             return redirect(request.url)
 
-        novo = Funcionario(nome=nome, cargo=cargo, matricula=matricula)
+        novo = Funcionario(nome=nome, cargo=cargo)
         db.session.add(novo)
         db.session.commit()
         flash("Funcionário cadastrado com sucesso!", "success")
